@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Dự Toán Sơ Bộ - TD House Modern</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        steel: {
+                            50: '#f4f6f8',
+                            100: '#e7ebf0',
+                            600: '#475d73',
+                            700: '#384a5c',
+                            800: '#2c3a48',
+                            900: '#1e2933',
+                        },
+                        accent: {
+                            500: '#df7a15',
+                            600: '#c5650d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-steel-900 text-white shadow-md py-4 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-accent-500 text-white p-2.5 rounded-lg font-black text-xl tracking-wider">
+                    TD
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold uppercase tracking-wider">TD House Modern</h1>
+                    <p class="text-xs text-slate-400">Hệ thống dự toán nhà thép tiền chế Thừa Thiên Huế</p>
+                </div>
+            </div>
+            <span class="text-xs bg-steel-800 text-slate-300 px-3 py-1.5 rounded-full border border-steel-700">
+                <i class="fa-solid fa-calculator mr-1"></i> Công cụ hỗ trợ Sales
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8">
+        
+        <!-- Progress Steps -->
+        <div class="mb-8 max-w-md mx-auto">
+            <div class="flex items-center justify-between relative">
+                <!-- Progress Line -->
+                <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-slate-300 z-0"></div>
+                <div id="progress-bar" class="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-accent-500 z-0 transition-all duration-300" style="width: 0%"></div>
+
+                <!-- Step 1 Info -->
+                <div class="z-10 flex flex-col items-center">
+                    <div id="step1-indicator" class="w-10 h-10 rounded-full bg-accent-500 text-white flex items-center justify-center font-bold shadow-md transition-all duration-300">
+                        1
+                    </div>
+                    <span class="text-xs font-semibold mt-2 text-slate-600">Thiết lập chung</span>
+                </div>
+
+                <!-- Step 2 Info -->
+                <div class="z-10 flex flex-col items-center">
+                    <div id="step2-indicator" class="w-10 h-10 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center font-bold shadow-md transition-all duration-300">
+                        2
+                    </div>
+                    <span class="text-xs font-semibold mt-2 text-slate-500">Chi tiết công trình</span>
+                </div>
+
+                <!-- Step 3 Info -->
+                <div class="z-10 flex flex-col items-center">
+                    <div id="step3-indicator" class="w-10 h-10 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center font-bold shadow-md transition-all duration-300">
+                        3
+                    </div>
+                    <span class="text-xs font-semibold mt-2 text-slate-500">Kết quả dự toán</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Cards Container -->
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+            
+            <!-- TRANG 1: THIẾT LẬP CHUNG -->
+            <div id="step-1" class="p-6 sm:p-8">
+                <h2 class="text-xl font-bold text-steel-900 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-accent-500"></i> Trang 1: Thiết lập chung
+                </h2>
+                
+                <div class="space-y-6">
+                    <!-- Ô số 1: Khu vực -->
+                    <div>
+                        <label for="khu-vuc" class="block text-sm font-semibold text-slate-700 mb-2">
+                            <i class="fa-solid fa-map-location-dot mr-1"></i> Khu vực xây dựng:
+                        </label>
+                        <select id="khu-vuc" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all">
+                            <option value="hue">TP. Huế (Trung tâm)</option>
+                            <option value="huong_thuy">Thị xã Hương Thủy</option>
+                            <option value="huong_tra">Thị xã Hương Trà</option>
+                            <option value="phu_vang">Huyện Phú Vang</option>
+                            <option value="phu_loc">Huyện Phú Lộc</option>
+                            <option value="phong_dien">Huyện Phong Điền</option>
+                            <option value="quang_dien">Huyện Quảng Điền</option>
+                            <option value="nam_dong">Huyện Nam Đông (Ngoại thành)</option>
+                            <option value="al_uoi">Huyện A Lưới (Ngoại thành)</option>
+                        </select>
+                        <p class="text-xs text-slate-400 mt-1.5">* Hệ thống tự động tính hệ số vận chuyển dựa trên khu vực.</p>
+                    </div>
+
+                    <!-- Ô số 2: Hình thức xây dựng -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-3">
+                            <i class="fa-solid fa-building mr-1"></i> Hình thức xây dựng:
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Card A -->
+                            <label class="relative flex flex-col p-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100/50 transition-all select-none">
+                                <input type="radio" name="hinh-thuc" value="dan-dung-moi" class="absolute right-4 top-4 text-accent-500 focus:ring-accent-500 w-4 h-4" checked>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="text-2xl text-steel-700"><i class="fa-solid fa-house-medical"></i></span>
+                                    <span class="font-bold text-slate-800 text-sm">Nhà dân dụng xây mới</span>
+                                </div>
+                                <span class="text-xs text-slate-500">Móng, khung thép tiền chế dân dụng, sàn dầm và mái tôn/BTCT.</span>
+                            </label>
+                            <!-- Card B -->
+                            <label class="relative flex flex-col p-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100/50 transition-all select-none">
+                                <input type="radio" name="hinh-thuc" value="dan-dung-cai-tao" class="absolute right-4 top-4 text-accent-500 focus:ring-accent-500 w-4 h-4">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="text-2xl text-steel-700"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                                    <span class="font-bold text-slate-800 text-sm">Nhà dân dụng cải tạo</span>
+                                </div>
+                                <span class="text-xs text-slate-500">Cải tạo cơi nới tầng, vách ngăn chống nóng, tối ưu kết cấu cũ.</span>
+                            </label>
+                            <!-- Card C -->
+                            <label class="relative flex flex-col p-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100/50 transition-all select-none">
+                                <input type="radio" name="hinh-thuc" value="nha-xuong" class="absolute right-4 top-4 text-accent-500 focus:ring-accent-500 w-4 h-4">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="text-2xl text-steel-700"><i class="fa-solid fa-warehouse"></i></span>
+                                    <span class="font-bold text-slate-800 text-sm">Nhà xưởng tiền chế</span>
+                                </div>
+                                <span class="text-xs text-slate-500">Nhà kho, nhà xưởng sản xuất, khung thép nhịp lớn tối ưu chi phí.</span>
+                            </label>
+                            <!-- Card D -->
+                            <label class="relative flex flex-col p-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-100/50 transition-all select-none">
+                                <input type="radio" name="hinh-thuc" value="kinh-doanh" class="absolute right-4 top-4 text-accent-500 focus:ring-accent-500 w-4 h-4">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="text-2xl text-steel-700"><i class="fa-solid fa-store"></i></span>
+                                    <span class="font-bold text-slate-800 text-sm">Mô hình kinh doanh</span>
+                                </div>
+                                <span class="text-xs text-slate-500">Quán Cafe, Homestay nghỉ dưỡng, Showroom kính trưng bày sản phẩm.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1 Footer -->
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-end">
+                    <button type="button" onclick="goToStep2()" class="bg-steel-800 hover:bg-steel-700 text-white font-bold py-3 px-6 rounded-lg transition-all shadow-md flex items-center gap-2">
+                        Tiếp theo <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TRANG 2: CHI TIẾT THEO HÌNH THỨC -->
+            <div id="step-2" class="p-6 sm:p-8 hidden">
+                <h2 class="text-xl font-bold text-steel-900 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-accent-500"></i> Trang 2: Chi tiết thông số
+                </h2>
+
+                <!-- Diện tích cơ bản dùng chung cho các phân hệ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label for="chieu-dai" class="block text-sm font-semibold text-slate-700 mb-1.5">Chiều dài (m):</label>
+                        <input type="number" id="chieu-dai" value="20" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none" placeholder="Ví dụ: 20">
+                    </div>
+                    <div>
+                        <label for="chieu-rong" class="block text-sm font-semibold text-slate-700 mb-1.5">Chiều rộng (m):</label>
+                        <input type="number" id="chieu-rong" value="5" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none" placeholder="Ví dụ: 5">
+                    </div>
+                </div>
+
+                <!-- PHÂN NHÁNH A: Nhà dân dụng xây mới -->
+                <div id="section-dan-dung-moi" class="space-y-6 step-2-section">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="so-tang-moi" class="block text-sm font-semibold text-slate-700 mb-1.5">Quy mô (Số tầng):</label>
+                            <input type="number" id="so-tang-moi" value="2" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="vi-tri-moi" class="block text-sm font-semibold text-slate-700 mb-1.5">Vị trí thi công:</label>
+                            <select id="vi-tri-moi" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                                <option value="1_mat_tien">1 mặt tiền</option>
+                                <option value="2_mat_tien">2 mặt tiền (Hệ số trang trí)</option>
+                                <option value="hem_oto">Hẻm rộng xe ô-tô vào được</option>
+                                <option value="hem_nho" selected>Hẻm nhỏ (Hạn chế phương tiện)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Loại móng dự kiến:</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="mong-moi" value="mong-bang" class="text-accent-500 focus:ring-accent-500" checked>
+                                    <span class="text-sm text-slate-700">Móng băng (+50% diện tích)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="mong-moi" value="mong-coc" class="text-accent-500 focus:ring-accent-500">
+                                    <span class="text-sm text-slate-700">Móng cọc (+30% diện tích)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Giải pháp mái:</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="mai-moi" value="mai-ton" class="text-accent-500 focus:ring-accent-500" checked>
+                                    <span class="text-sm text-slate-700">Mái tôn (+30% diện tích)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="mai-moi" value="mai-btct" class="text-accent-500 focus:ring-accent-500">
+                                    <span class="text-sm text-slate-700">Mái BTCT (+50% diện tích)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHÂN NHÁNH B: Nhà dân dụng cải tạo -->
+                <div id="section-dan-dung-cai-tao" class="space-y-6 step-2-section hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="so-tang-cai-tao" class="block text-sm font-semibold text-slate-700 mb-1.5">Quy mô (Số tầng hiện hữu):</label>
+                            <input type="number" id="so-tang-cai-tao" value="1" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="vi-tri-cai-tao" class="block text-sm font-semibold text-slate-700 mb-1.5">Vị trí thi công:</label>
+                            <select id="vi-tri-cai-tao" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                                <option value="1_mat_tien">1 mặt tiền</option>
+                                <option value="2_mat_tien">2 mặt tiền (Hệ số trang trí)</option>
+                                <option value="hem_oto">Hẻm rộng xe ô-tô vào được</option>
+                                <option value="hem_nho">Hẻm nhỏ (Hạn chế phương tiện)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="p-3.5 bg-yellow-50 text-yellow-800 rounded-lg text-xs border border-yellow-200">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> <strong>Lưu ý:</strong> Đơn giá phần cải tạo thường được tính dao động khoảng <strong>40% - 60%</strong> so với đơn giá xây mới dựa theo độ phức tạp của hạng mục.
+                    </div>
+                </div>
+
+                <!-- PHÂN NHÁNH C: Nhà xưởng -->
+                <div id="section-nha-xuong" class="space-y-6 step-2-section hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="nha-xuong-tang" class="block text-sm font-semibold text-slate-700 mb-1.5">Quy mô (Số lầu/lửng):</label>
+                            <select id="nha-xuong-tang" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                                <option value="1">1 trệt (không lầu)</option>
+                                <option value="1.5">Có thêm gác lửng</option>
+                                <option value="2">2 tầng kết cấu thép</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="loai-nha-xuong" class="block text-sm font-semibold text-slate-700 mb-1.5">Mô hình hoạt động:</label>
+                            <select id="loai-nha-xuong" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                                <option value="kho">Nhà kho chứa hàng hóa</option>
+                                <option value="san_xuat">Xưởng chế tạo, sản xuất nhẹ</option>
+                                <option value="tien_che">Nhà tiền chế khung thép kiên cố</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHÂN NHÁNH D: Mô hình kinh doanh -->
+                <div id="section-kinh-doanh" class="space-y-6 step-2-section hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="so-tang-kinh-doanh" class="block text-sm font-semibold text-slate-700 mb-1.5">Quy mô (Số tầng):</label>
+                            <input type="number" id="so-tang-kinh-doanh" value="1" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="loai-kinh-doanh" class="block text-sm font-semibold text-slate-700 mb-1.5">Loại hình mô hình:</label>
+                            <select id="loai-kinh-doanh" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:outline-none">
+                                <option value="cafe_san_vuon">Quán Coffee (Mô hình sân vườn nhẹ)</option>
+                                <option value="cafe_may_lanh">Quán Coffee (Phòng máy lạnh, vách kính)</option>
+                                <option value="homestay">Homestay (Phòng lắp ghép nhanh)</option>
+                                <option value="showroom">Showroom trưng bày sản phẩm</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 Footer -->
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between gap-4">
+                    <button type="button" onclick="goToStep1()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-6 rounded-lg transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </button>
+                    <button type="button" onclick="calculateResult()" class="bg-accent-500 hover:bg-accent-600 text-white font-bold py-3 px-6 rounded-lg transition-all shadow-md flex items-center gap-2">
+                        Tính toán dự toán <i class="fa-solid fa-chart-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TRANG 3: BÁO CÁO KẾT QUẢ DỰ TOÁN -->
+            <div id="step-3" class="p-6 sm:p-8 hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 mb-6 gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-steel-900 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-green-600"></i> Bảng Dự Toán Sơ Bộ
+                        </h2>
+                        <p class="text-xs text-slate-500">TD House Modern - Kết quả tự động dựa theo thuật toán định mức khu vực</p>
+                    </div>
+                    <button type="button" onclick="window.print()" class="text-xs bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-600 px-3 py-1.5 rounded-lg flex items-center gap-1">
+                        <i class="fa-solid fa-print"></i> In kết quả
+                    </button>
+                </div>
+
+                <!-- Tóm tắt thông tin đã nhập -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs sm:text-sm grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div>
+                        <span class="text-slate-400 block">Khu vực:</span>
+                        <strong id="res-khu-vuc" class="text-slate-800">-</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">Loại công trình:</span>
+                        <strong id="res-loai-ct" class="text-slate-800">-</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">Diện tích sàn thực tế:</span>
+                        <strong id="res-s_san" class="text-slate-800">-</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">Hệ số vị trí/địa hình:</span>
+                        <strong id="res-he-so" class="text-slate-800">-</strong>
+                    </div>
+                </div>
+
+                <!-- Bảng diện tích chi tiết -->
+                <div class="mb-6 overflow-x-auto">
+                    <h3 class="font-bold text-slate-700 text-sm mb-3"><i class="fa-solid fa-table-list mr-1"></i> Bảng quy đổi diện tích xây dựng ($m^2$)</h3>
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-steel-800 text-white">
+                                <th class="p-3 rounded-l-lg">Hạng mục</th>
+                                <th class="p-3">Hệ số tính toán</th>
+                                <th class="p-3 rounded-r-lg text-right">Diện tích quy đổi ($m^2$)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="area-table-body" class="divide-y divide-slate-100">
+                            <!-- JS Inject rows -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-slate-100 font-bold text-slate-800">
+                                <td colspan="2" class="p-3 rounded-l-lg">Tổng diện tích thô quy đổi:</td>
+                                <td id="res-total-area" class="p-3 text-right rounded-r-lg">-</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Khung chi phí dự toán -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Phần Thô & Nhân công -->
+                    <div class="border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Giai đoạn 1</span>
+                                <span class="bg-steel-100 text-steel-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Khung thép & Nhân công</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-steel-900 mb-2">Phần Thô & Nhân Công</h4>
+                            <p class="text-xs text-slate-500 mb-4">Kết cấu móng bê tông, lắp dựng cột/dầm khung thép, đổ sàn (hoặc lắp sàn deck) và lợp mái che.</p>
+                        </div>
+                        <div class="bg-steel-50 p-4 rounded-lg text-center border border-steel-100">
+                            <span class="text-xs text-slate-400 block">Ước tính khoảng chi phí</span>
+                            <span id="price-tho" class="text-xl font-bold text-steel-800">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Phần Hoàn thiện -->
+                    <div class="border border-accent-500/20 rounded-xl p-5 bg-gradient-to-b from-white to-orange-50/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-accent-500">Giai đoạn 2</span>
+                                <span class="bg-accent-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Decor & Nội thất</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">Phàn Hoàn Thiện nội thất</h4>
+                            <p class="text-xs text-slate-500 mb-4">Các hạng mục sơn nước, ốp lát, thiết bị vệ sinh, hệ thống cửa, vách bao cách nhiệt.</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 flex justify-between items-center">
+                                <div>
+                                    <span class="text-[11px] font-bold text-slate-500 block">Gói Tiêu chuẩn</span>
+                                    <span class="text-xs text-slate-400">Vật tư phổ thông bền chắc</span>
+                                </div>
+                                <span id="price-hoanthien-coban" class="font-bold text-slate-800 text-sm">-</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-accent-500/20 flex justify-between items-center">
+                                <div>
+                                    <span class="text-[11px] font-bold text-accent-500 block">Gói Cao cấp</span>
+                                    <span class="text-xs text-slate-400">Vật tư cao cấp, chịu nhiệt</span>
+                                </div>
+                                <span id="price-hoanthien-caocap" class="font-bold text-accent-600 text-sm">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tư vấn kỹ thuật từ TD House -->
+                <div class="bg-steel-900 text-white rounded-xl p-6 mb-8 relative overflow-hidden">
+                    <div class="absolute right-2 bottom-2 text-slate-800/20 text-8xl pointer-events-none">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-regular fa-lightbulb text-amber-400"></i> Gợi ý kỹ thuật tối ưu từ TD House Modern
+                    </h4>
+                    <ul id="recommendations-list" class="space-y-3.5 text-xs text-slate-300 relative z-10 list-inside">
+                        <!-- JS Inject items -->
+                    </ul>
+                </div>
+
+                <!-- Step 3 Footer -->
+                <div class="pt-6 border-t border-slate-200 flex justify-center">
+                    <button type="button" onclick="goToStep1()" class="bg-steel-800 hover:bg-steel-700 text-white font-bold py-3 px-8 rounded-lg transition-all shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Thực hiện tính toán mới
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-steel-900 text-slate-400 text-center py-4 border-t border-steel-800 text-xs mt-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 TD House Modern Steel Frame. Mọi quyền được bảo lưu.</p>
+            <p class="text-[10px] text-slate-500 mt-1">Ứng dụng ước tính chi phí sơ bộ dựa theo định mức giá thi công tại Thừa Thiên Huế.</p>
+        </div>
+    </footer>
+
+    <!-- Logic JavaScript -->
+    <script>
+        // Variables to store current step and state
+        let currentStep = 1;
+        let selectedHinhThuc = 'dan-dung-moi';
+
+        const areaTableBody = document.getElementById('area-table-body');
+        const recsList = document.getElementById('recommendations-list');
+
+        // Mapping values to display name
+        const districtNames = {
+            'hue': 'TP. Huế',
+            'huong_thuy': 'TX. Hương Thủy',
+            'huong_tra': 'TX. Hương Trà',
+            'phu_vang': 'Huyện Phú Vang',
+            'phu_loc': 'Huyện Phú Lộc',
+            'phong_dien': 'Huyện Phong Điền',
+            'quang_dien': 'Huyện Quảng Điền',
+            'nam_dong': 'Huyện Nam Đông',
+            'al_uoi': 'Huyện A Lưới'
+        };
+
+        const formNames = {
+            'dan-dung-moi': 'Nhà dân dụng xây mới',
+            'dan-dung-cai-tao': 'Nhà dân dụng cải tạo',
+            'nha-xuong': 'Nhà xưởng tiền chế',
+            'kinh-doanh': 'Mô hình kinh doanh'
+        };
+
+        // Listen for Radio changes to show/hide relevant Step 2 forms
+        const radios = document.querySelectorAll('input[name="hinh-thuc"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                selectedHinhThuc = e.target.value;
+            });
+        });
+
+        function updateProgressBar(step) {
+            const bar = document.getElementById('progress-bar');
+            const ind1 = document.getElementById('step1-indicator');
+            const ind2 = document.getElementById('step2-indicator');
+            const ind3 = document.getElementById('step3-indicator');
+
+            if (step === 1) {
+                bar.style.width = '0%';
+                ind2.classList.replace('bg-accent-500', 'bg-slate-300');
+                ind2.classList.replace('text-white', 'text-slate-600');
+                ind3.classList.replace('bg-accent-500', 'bg-slate-300');
+                ind3.classList.replace('text-white', 'text-slate-600');
+            } else if (step === 2) {
+                bar.style.width = '50%';
+                ind2.classList.replace('bg-slate-300', 'bg-accent-500');
+                ind2.classList.add('text-white');
+                ind3.classList.replace('bg-accent-500', 'bg-slate-300');
+                ind3.classList.replace('text-white', 'text-slate-600');
+            } else if (step === 3) {
+                bar.style.width = '100%';
+                ind2.classList.replace('bg-slate-300', 'bg-accent-500');
+                ind2.classList.add('text-white');
+                ind3.classList.replace('bg-slate-300', 'bg-accent-500');
+                ind3.classList.add('text-white');
+            }
+        }
+
+        function showStep(step) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            updateProgressBar(step);
+            currentStep = step;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToStep1() {
+            showStep(1);
+        }
+
+        function goToStep2() {
+            // Hide all sub-sections in step 2
+            const sections = document.querySelectorAll('.step-2-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            // Show active sub-section
+            if (selectedHinhThuc === 'dan-dung-moi') {
+                document.getElementById('section-dan-dung-moi').classList.remove('hidden');
+            } else if (selectedHinhThuc === 'dan-dung-cai-tao') {
+                document.getElementById('section-dan-dung-cai-tao').classList.remove('hidden');
+            } else if (selectedHinhThuc === 'nha-xuong') {
+                document.getElementById('section-nha-xuong').classList.remove('hidden');
+            } else if (selectedHinhThuc === 'kinh-doanh') {
+                document.getElementById('section-kinh-doanh').classList.remove('hidden');
+            }
+
+            showStep(2);
+        }
+
+        function formatVNĐ(num) {
+            return num.toLocaleString('vi-VN') + " đ";
+        }
+
+        function calculateResult() {
+            const chieuDai = parseFloat(document.getElementById('chieu-dai').value);
+            const chieuRong = parseFloat(document.getElementById('chieu-rong').value);
+
+            if (isNaN(chieuDai) || isNaN(chieuRong) || chieuDai <= 0 || chieuRong <= 0) {
+                alert("Vui lòng nhập chiều dài và chiều rộng hợp lệ.");
+                return;
+            }
+
+            const areaBase = chieuDai * chieuRong;
+            const khuVucValue = document.getElementById('khu-vuc').value;
+
+            // Hệ số địa bàn vận chuyển ngoại thành
+            let heSoVanChuyen = 1.0;
+            if (khuVucValue === 'nam_dong' || khuVucValue === 'al_uoi') {
+                heSoVanChuyen = 1.05; // vùng sâu xa tăng 5% vận chuyển
+            } else if (khuVucValue !== 'hue') {
+                heSoVanChuyen = 1.02; // lân cận tăng 2%
+            }
+
+            // Init values
+            let totalAreaCalculated = 0;
+            let finalCoeff = 1.0;
+            let displayCoeffText = "1.0";
+            let rawTableHTML = '';
+            
+            let minPriceTho = 0;
+            let maxPriceTho = 0;
+            let minPriceHT = 0;
+            let maxPriceHT = 0;
+
+            let arrRecs = [];
+
+            if (selectedHinhThuc === 'dan-dung-moi') {
+                const floors = parseInt(document.getElementById('so-tang-moi').value) || 1;
+                const viTri = document.getElementById('vi-tri-moi').value;
+                const loaiMong = document.querySelector('input[name="mong-moi"]:checked').value;
+                const loaiMai = document.querySelector('input[name="mai-moi"]:checked').value;
+
+                let coeffViTri = 1.0;
+                let textViTri = "1 mặt tiền";
+                if (viTri === 'hem_nho') {
+                    coeffViTri = 1.05;
+                    textViTri = "Hẻm nhỏ (x1.05)";
+                } else if (viTri === '2_mat_tien') {
+                    coeffViTri = 1.03;
+                    textViTri = "2 mặt tiền (x1.03 trang trí)";
+                } else if (viTri === 'hem_oto') {
+                    coeffViTri = 1.0;
+                    textViTri = "Hẻm rộng ô tô (x1.0)";
+                }
+
+                finalCoeff = coeffViTri * heSoVanChuyen;
+                displayCoeffText = `${coeffViTri.toFixed(2)} (vị trí) ${heSoVanChuyen > 1 ? ' x ' + heSoVanChuyen.toFixed(2) + ' (địa bàn)' : ''}`;
+
+                // Calculate areas
+                const mongCoeff = loaiMong === 'mong-bang' ? 0.5 : 0.3;
+                const mongArea = areaBase * mongCoeff;
+                const floorsArea = areaBase * floors;
+                const maiCoeff = loaiMai === 'mai-btct' ? 0.5 : 0.3;
+                const maiArea = areaBase * maiCoeff;
+
+                totalAreaCalculated = mongArea + floorsArea + maiArea;
+
+                rawTableHTML = `
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-700">Móng (${loaiMong === 'mong-bang' ? 'Móng băng' : 'Móng cọc'})</td>
+                        <td class="p-3 text-slate-500">${(mongCoeff*100)}% diện tích sàn</td>
+                        <td class="p-3 text-right font-medium">${mongArea.toFixed(1)} m²</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-700">Khung sàn các tầng (Quy mô: ${floors} tầng)</td>
+                        <td class="p-3 text-slate-500">${floors} x 100% diện tích</td>
+                        <td class="p-3 text-right font-medium">${floorsArea.toFixed(1)} m²</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-700">Mái (${loaiMai === 'mai-btct' ? 'Mái bê tông cốt thép' : 'Mái lợp tôn'})</td>
+                        <td class="p-3 text-slate-500">${(maiCoeff*100)}% diện tích sàn</td>
+                        <td class="p-3 text-right font-medium">${maiArea.toFixed(1)} m²</td>
+                    </tr>
+                `;
+
+                // Đơn giá nhà thép dân dụng: 3.5M - 4.5M / m2
+                minPriceTho = totalAreaCalculated * 3500000 * finalCoeff;
+                maxPriceTho = totalAreaCalculated * 4500000 * finalCoeff;
+
+                // Hoàn thiện trên diện tích sử dụng (floorsArea)
+                minPriceHT = floorsArea * 2000000;
+                maxPriceHT = floorsArea * 2500000;
+                let minPriceHT_cao = floorsArea * 3000000;
+                let maxPriceHT_cao = floorsArea * 4000000;
+
+                document.getElementById('price-hoanthien-coban').innerText = `${formatVNĐ(minPriceHT)} - ${formatVNĐ(maxPriceHT)}`;
+                document.getElementById('price-hoanthien-caocap').innerText = `${formatVNĐ(minPriceHT_cao)} - ${formatVNĐ(maxPriceHT_cao)}`;
+
+                arrRecs = [
+                    "<strong>Lợi ích khung thép tại hẻm nhỏ:</strong> Giảm thiểu tối đa lưu lượng tập kết cát sỏi đá bừa bộn như bê tông truyền thống, tránh làm phiền lối xóm và hạn chế tối đa rủi ro giao thông.",
+                    "<strong>Giải pháp Sàn Deck:</strong> Khuyên dùng lắp tấm tôn sàn Deck sóng kết dầm thép, đổ bê tông tại chỗ giúp sàn vững chãi tuyệt đối, thi công siêu tốc không cần cốp pha chống đỡ mệt mỏi.",
+                    "<strong>Chống thấm mốc & nhiệt độ Huế:</strong> Nên lợp mái cách nhiệt (tấm panel 3 lớp) kết hợp phủ chống thấm bề mặt chống chọi thời tiết mùa mưa thối đất và mùa hè hanh khô cực nóng tại Huế."
+                ];
+
+            } else if (selectedHinhThuc === 'dan-dung-cai-tao') {
+                const floors = parseInt(document.getElementById('so-tang-cai-tao').value) || 1;
+                const viTri = document.getElementById('vi-tri-cai-tao').value;
+
+                let coeffViTri = 1.0;
+                if (viTri === 'hem_nho') coeffViTri = 1.05;
+                else if (viTri === '2_mat_tien') coeffViTri = 1.03;
+
+                finalCoeff = coeffViTri * heSoVanChuyen;
+                displayCoeffText = `${coeffViTri.toFixed(2)} (vị trí) ${heSoVanChuyen > 1 ? ' x ' + heSoVanChuyen.toFixed(2) + ' (địa bàn)' : ''}`;
+
+                totalAreaCalculated = areaBase * floors;
+
+                rawTableHTML = `
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-700">Sàn khu vực cải tạo (Quy mô: ${floors} tầng)</td>
+                        <td class="p-3 text-slate-500">Khảo sát diện tích sàn thực tế sử dụng</td>
+                        <td class="p-3 text-right font-medium">${totalAreaCalculated.toFixed(1)} m²</td>
+                    </tr>
+                `;
+
+                // Cải tạo tính 50% đơn giá xây mới
+                minPriceTho = totalAreaCalculated * (3500000 * 0.5) * finalCoeff;
+                maxPriceTho = totalAreaCalculated * (4500000 * 0.5) * finalCoeff;
+
+                minPriceHT = totalAreaCalculated * (2000000 * 0.5);
+                maxPriceHT = totalAreaCalculated * (2500000 * 0.5);
+                let minPriceHT_cao = totalAreaCalculated * (3000000 * 0.5);
+                let maxPriceHT_cao = totalAreaCalculated * (4000000 * 0.5);
+
+                document.getElementById('price-hoanthien-coban').innerText = `${formatVNĐ(minPriceHT)} - ${formatVNĐ(maxPriceHT)}`;
+                document.getElementById('price-hoanthien-caocap').innerText = `${formatVNĐ(minPriceHT_cao)} - ${formatVNĐ(maxPriceHT_cao)}`;
+
+                arrRecs = [
+                    "<strong>Kiểm định dầm cột cũ:</strong> Nên ưu tiên gia cường liên kết bản mã thép vào khung kết cấu bê tông cũ để đảm bảo khả năng chịu lực truyền tải tốt.",
+                    "<strong>Vách ngăn nhẹ chống nóng:</strong> Khuyên dùng hệ tường tấm Cemboard hoặc Panel bọt xốp EPS của TD House lắp ghép nhanh để chống nóng và giảm tối đa tải trọng đè lên móng nhà cũ."
+                ];
+
+            } else if (selectedHinhThuc === 'nha-xuong') {
+                const nsTang = parseFloat(document.getElementById('nha-xuong-tang').value) || 1.0;
+                const loaiXuong = document.getElementById('loai-nha-xuong').value;
+
+                finalCoeff = heSoVanChuyen; // nhà xưởng thường ở trục đường lớn, chỉ lấy hệ số vị trí theo khu vực
+                displayCoeffText = `${heSoVanChuyen.toFixed(2)} (địa bàn)`;
+
+                totalAreaCalculated = areaBase * nsTang;
+
+                rawTableHTML = `
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-700">Mặt bằng kết cấu nhà xưởng</td>
+                        <td class="p-3 text-slate-500">Quy đổi theo hệ số sử dụng (${nsTang} sàn)</td>
+                        <td class="p-3 text-right font-medium">${totalAreaCalculated.toFixed(1)} m²</td>
+                    </tr>
+                `;
+
+                // Nhà xưởng: 1.8M - 2.8M / m2
+                minPriceTho = totalAreaCalculated * 1800000 * finalCoeff;
+                maxPriceTho = totalAreaCalculated * 2800000 * finalCoeff;
+
+                // Hoàn thiện nhà xưởng (thông số tối giản)
+                minPriceHT = totalAreaCalculated * 600000;
+                maxPriceHT = totalAreaCalculated * 900000;
+                let minPriceHT_cao = totalAreaCalculated * 1200000;
+                let maxPriceHT_cao = totalAreaCalculated * 1600000;
+
+                document.getElementById('price-hoanthien-coban').innerText = `${formatVNĐ(minPriceHT)} - ${formatVNĐ(maxPriceHT)}`;
+                document.getElementById('price-hoanthien-caocap').innerText = `${formatVNĐ(minPriceHT_cao)} - ${formatVNĐ(maxPriceHT_cao)}`;
+
+                arrRecs = [
+                    "<strong>Nhịp chịu lực lớn:</strong> Nhà khung thép tiền chế nhịp lớn giúp giải phóng hoàn toàn cột giữa, giúp tối ưu diện tích xếp hàng xe nâng di chuyển.",
+                    "<strong>Thông gió đỉnh mái:</strong> Khuyên dùng lắp đặt hệ thống quả cầu hút gió tự động và tôn lấy sáng tại đỉnh xưởng để tiết kiệm điện năng vận hành."
+                ];
+
+            } else if (selectedHinhThuc === 'kinh-doanh') {
+                const floors = parseInt(document.getElementById('so-tang-kinh-doanh').value) || 1;
+                const loaiKinhDoanh = document.getElementById('loai-kinh-doanh').value;
+
+                finalCoeff = heSoVanChuyen;
+                displayCoeffText = `${heSoVanChuyen.toFixed(2)} (địa bàn)`;
+
+                totalAreaCalculated = areaBase * floors;
+
+                rawTableHTML = `
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-700">Mặt bằng kinh doanh (Quy mô: ${floors} tầng)</td>
+                        <td class="p-3 text-slate-500">Mô hình kinh doanh tối ưu kết cấu nhẹ</td>
+                        <td class="p-3 text-right font-medium">${totalAreaCalculated.toFixed(1)} m²</td>
+                    </tr>
+                `;
+
+                // Đơn giá thô mô hình kinh doanh tầm trung: 3.0M - 4.0M
+                minPriceTho = totalAreaCalculated * 3000000 * finalCoeff;
+                maxPriceTho = totalAreaCalculated * 4000000 * finalCoeff;
+
+                // Hoàn thiện mô hình kinh doanh yêu cầu trang trí
+                minPriceHT = totalAreaCalculated * 2500000;
+                maxPriceHT = totalAreaCalculated * 3500000;
+                let minPriceHT_cao = totalAreaCalculated * 4000000;
+                let maxPriceHT_cao = totalAreaCalculated * 5500000;
+
+                document.getElementById('price-hoanthien-coban').innerText = `${formatVNĐ(minPriceHT)} - ${formatVNĐ(maxPriceHT)}`;
+                document.getElementById('price-hoanthien-caocap').innerText = `${formatVNĐ(minPriceHT_cao)} - ${formatVNĐ(maxPriceHT_cao)}`;
+
+                arrRecs = [
+                    "<strong>Tối ưu hóa không gian mở rộng kính:</strong> Kết cấu thép cho phép thi công vách kính khổ lớn cao sát trần, nâng cao tối đa điểm nhìn (view) thoáng đạt vô cực cho khách làm việc, thưởng thức đồ uống.",
+                    "<strong>Tính cơ động linh hoạt:</strong> Khi chuyển địa điểm kinh doanh hoặc hết hạn thuê đất, giải pháp nhà thép tiền chế của TD House giúp tháo dỡ thu hồi khung sườn, tái sử dụng đến 85% linh kiện kết cấu."
+                ];
+            }
+
+            // Write results in view
+            document.getElementById('res-khu-vuc').innerText = districtNames[khuVucValue] || 'TP. Huế';
+            document.getElementById('res-loai-ct').innerText = formNames[selectedHinhThuc] || '';
+            document.getElementById('res-s_san').innerText = `${areaBase.toFixed(1)} m² (${chieuRong}x${chieuDai}m)`;
+            document.getElementById('res-he-so').innerText = displayCoeffText;
+
+            areaTableBody.innerHTML = rawTableHTML;
+            document.getElementById('res-total-area').innerText = `${totalAreaCalculated.toFixed(1)} m²`;
+
+            document.getElementById('price-tho').innerText = `${formatVNĐ(minPriceTho)} - ${formatVNĐ(maxPriceTho)}`;
+
+            // Build tech suggestions list
+            recsList.innerHTML = '';
+            arrRecs.forEach(rec => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2.5';
+                li.innerHTML = `<i class="fa-solid fa-angle-right text-accent-500 mt-1 flex-shrink-0"></i> <span>${rec}</span>`;
+                recsList.appendChild(li);
+            });
+
+            // Redirect to Step 3
+            showStep(3);
+        }
+    </script>
+</body>
+</html>
